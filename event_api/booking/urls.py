@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from booking import  views
 
-# urlpatterns = [
-#     path(),
-# ]
+urlpatterns = [
+    path('LC',views.BookingListCreate.as_view()),
+    path('RUD/<int:pk',views.BookingRetrieveUpdateDelete.as_view())
+]
