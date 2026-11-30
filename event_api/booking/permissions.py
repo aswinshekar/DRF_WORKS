@@ -1,7 +1,7 @@
 from rest_framework.permissions import BasePermission
 
 
-class isCustomOrReadOnly(BasePermission):
+class IsCustomOrReadOnly(BasePermission):
     def has_permission(self, request, view):
         if request.method=="GET":
             return request.user.is_authenticated#customer or organizer
