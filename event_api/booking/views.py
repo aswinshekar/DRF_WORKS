@@ -11,64 +11,64 @@ from rest_framework.response import Response
 
 # Create your views here.
 
-#
-# class BookingListCreate(APIView):
-#     permission_classes = [IsCustomerOrReadOnly]
-#     authentication_classes = [TokenAuthentication]
 
-    # def post(self, request):
-    #     serializer_instance = BookingSerializer(data=request.data)
-    #
-    #     if serializer_instance.is_valid():
-    #         serializer_instance.save(user=request.user)
-    #
-    #         return Response(
-    #             serializer_instance.data,
-    #             status=status.HTTP_201_CREATED
-    #         )
-        #
-        # return Response(
-        #     serializer_instance.errors,
-        #     status=status.HTTP_400_BAD_REQUEST
-        # )
+class BookingListCreate(APIView):
+    permission_classes = [IsCustomerOrReadOnly]
+    authentication_classes = [TokenAuthentication]
 
-    # def get(self,request):  # list of all bookings
-    #     if request.user.role=="customer":
-    #         #each customer can view their booking list
-    #         b=Booking.objects.filter(user=request.user)
-    #
-    #     else:#organizer of the event(event__organizer) can view their event booking
-    #         b=Booking.objects.filter(events_organizer=request.user)  #event_organizer means to check the event organizer if a booking is done to specific event their organizer can only view
-    #
-    #     serializer_instance=BookingSerializer(b,many=True)
-    #     return Response(serializer_instance.data,status=status.HTTP_200_OK)
+    def post(self, request):
+        serializer_instance = BookingSerializer(data=request.data)
+
+        if serializer_instance.is_valid():
+            serializer_instance.save(user=request.user)
+
+            return Response(
+                serializer_instance.data,
+                status=status.HTTP_201_CREATED
+            )
+
+        return Response(
+            serializer_instance.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    def get(self,request):  # list of all bookings
+        if request.user.role=="customer":
+            #each customer can view their booking list
+            b=Booking.objects.filter(user=request.user)
+
+        else:#organizer of the event(event__organizer) can view their event booking
+            b=Booking.objects.filter(events_organizer=request.user)  #event_organizer means to check the event organizer if a booking is done to specific event their organizer can only view
+
+        serializer_instance=BookingSerializer(b,many=True)
+        return Response(serializer_instance.data,status=status.HTTP_200_OK)
 
 
 
-#owner of the booking can retrieve update and deleted
-# class BookingRetrieveUpdateDelete(APIView): # read a specific booking
-#     permission_classes = [IsCustomerOrReadOnly]
-#     authentication_classes = [TokenAuthentication]
-#     def get(self, request, pk):
-#
-#         b= get_object_or_404(Booking, id=pk)
-#         self.check_object_permissions(request, b)
-#
-#         serializer_instance = BookingSerializer(b)
-#         return Response(serializer_instance.data, status=status.HTTP_201_CREATED)
+owner of the booking can retrieve update and deleted
+class BookingRetrieveUpdateDelete(APIView): # read a specific booking
+    permission_classes = [IsCustomerOrReadOnly]
+    authentication_classes = [TokenAuthentication]
+    def get(self, request, pk):
 
-    # def put(self,request,pk): #update a specific booking
-    #     b= get_object_or_404(Booking, id=pk)
-    #     self.check_object_permissions(request,b)
-    #     serializer_instance=BookingSerializer(instance=b,data=request.data)
-    #     if serializer_instance.is_valid():
-    #         serializer_instance.save()
-    #         return Response(serializer_instance.data,status=status.HTTP_201_CREATED)
-    #     else:
-    #         return Response(serializer_instance.errors,status=status.HTTP_400_BAD_REQUEST)
-    #
-    # def delete(self,request,pk): #delete a specific booking
-    #     b= get_object_or_404(Booking, id=pk)
-    #     self.check_object_permissions(request,b)
-    #     b.delete()
-    #     return Response(status=status.HTTP_204_NO_CONTENT)
+        b= get_object_or_404(Booking, id=pk)
+        self.check_object_permissions(request, b)
+
+        serializer_instance = BookingSerializer(b)
+        return Response(serializer_instance.data, status=status.HTTP_201_CREATED)
+
+    def put(self,request,pk): #update a specific booking
+        b= get_object_or_404(Booking, id=pk)
+        self.check_object_permissions(request,b)
+        serializer_instance=BookingSerializer(instance=b,data=request.data)
+        if serializer_instance.is_valid():
+            serializer_instance.save()
+            return Response(serializer_instance.data,status=status.HTTP_201_CREATED)
+        else:
+            return Response(serializer_instance.errors,status=status.HTTP_400_BAD_REQUEST)
+
+    def delete(self,request,pk): #delete a specific booking
+        b= get_object_or_404(Booking, id=pk)
+        self.check_object_permissions(request,b)
+        b.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
