@@ -16,16 +16,16 @@ class BookingListCreate(APIView):
     permission_classes = [IsCustomerOrReadOnly]
     authentication_classes = [TokenAuthentication]
 
-    def post(self, request):
-        serializer_instance = BookingSerializer(data=request.data)
-
-        if serializer_instance.is_valid():
-            serializer_instance.save(user=request.user)
-
-            return Response(
-                serializer_instance.data,
-                status=status.HTTP_201_CREATED
-            )
+    # def post(self, request):
+    #     serializer_instance = BookingSerializer(data=request.data)
+    #
+    #     if serializer_instance.is_valid():
+    #         serializer_instance.save(user=request.user)
+    #
+    #         return Response(
+    #             serializer_instance.data,
+    #             status=status.HTTP_201_CREATED
+    #         )
         #
         # return Response(
         #     serializer_instance.errors,
