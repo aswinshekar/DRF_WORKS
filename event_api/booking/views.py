@@ -66,9 +66,9 @@ class BookingRetrieveUpdateDelete(APIView): # read a specific booking
             return Response(serializer_instance.data,status=status.HTTP_201_CREATED)
         else:
             return Response(serializer_instance.errors,status=status.HTTP_400_BAD_REQUEST)
-
-    def delete(self,request,pk): #delete a specific booking
-        b= get_object_or_404(Booking, id=pk)
-        self.check_object_permissions(request,b)
-        b.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+    #
+    # def delete(self,request,pk): #delete a specific booking
+    #     b= get_object_or_404(Booking, id=pk)
+    #     self.check_object_permissions(request,b)
+    #     b.delete()
+    #     return Response(status=status.HTTP_204_NO_CONTENT)
