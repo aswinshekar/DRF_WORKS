@@ -11,10 +11,10 @@ from rest_framework.response import Response
 
 # Create your views here.
 
-
-class BookingListCreate(APIView):
-    permission_classes = [IsCustomerOrReadOnly]
-    authentication_classes = [TokenAuthentication]
+#
+# class BookingListCreate(APIView):
+#     permission_classes = [IsCustomerOrReadOnly]
+#     authentication_classes = [TokenAuthentication]
 
     # def post(self, request):
     #     serializer_instance = BookingSerializer(data=request.data)
