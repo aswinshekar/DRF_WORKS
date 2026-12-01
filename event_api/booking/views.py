@@ -26,11 +26,11 @@ class BookingListCreate(APIView):
                 serializer_instance.data,
                 status=status.HTTP_201_CREATED
             )
-
-        return Response(
-            serializer_instance.errors,
-            status=status.HTTP_400_BAD_REQUEST
-        )
+        #
+        # return Response(
+        #     serializer_instance.errors,
+        #     status=status.HTTP_400_BAD_REQUEST
+        # )
 
     # def get(self,request):  # list of all bookings
     #     if request.user.role=="customer":
