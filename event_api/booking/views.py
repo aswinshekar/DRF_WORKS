@@ -1,59 +1,74 @@
 from django.db.migrations import serializer
 from django.shortcuts import render, get_object_or_404
 from rest_framework.authentication import TokenAuthentication
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.views import APIView
 from booking.models import Booking
+from booking.permissions import IsCustomerOrReadOnly
 from booking.serializers import BookingSerializer
 from rest_framework import status
 from rest_framework.response import Response
-from booking.permissions import IsCustomOrReadOnly
 
 # Create your views here.
 
 
 class BookingListCreate(APIView):
+    permission_classes = [IsCustomerOrReadOnly]
     authentication_classes = [TokenAuthentication]
-    permission_classes = [IsCustomOrReadOnly]
+
     def post(self, request):
-        serializer_instance = BookingSerializer(data=request.user)
+        serializer_instance = BookingSerializer(data=request.data)
+
         if serializer_instance.is_valid():
-            serializer_instance.save()
-            return Response(serializer_instance.data, status=status.HTTP_201_CREATED)
-        else:
-            return Response(serializer_instance.errors, status=status.HTTP_400_BAD_REQUEST)
+            serializer_instance.save(user=request.user)
 
-    def get(self, request):
+            return Response(
+                serializer_instance.data,
+                status=status.HTTP_201_CREATED
+            )
+
+        return Response(
+            serializer_instance.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    def get(self,request):  # list of all bookings
         if request.user.role=="customer":
+            #each customer can view their booking list
             b=Booking.objects.filter(user=request.user)
-        else:#organizer
-            b=Booking.objects.filter(user__organizer=request.user)
-        serializer_instance = BookingSerializer(b, many=True)
-        return Response(serializer_instance.data, status=status.HTTP_200_OK)
+
+        else:#organizer of the event(event__organizer) can view their event booking
+            b=Booking.objects.filter(events_organizer=request.user)  #event_organizer means to check the event organizer if a booking is done to specific event their organizer can only view
+
+        serializer_instance=BookingSerializer(b,many=True)
+        return Response(serializer_instance.data,status=status.HTTP_200_OK)
 
 
-class BookingRetrieveUpdateDelete(APIView):
+
+#owner of the booking can retrieve update and deleted
+class BookingRetrieveUpdateDelete(APIView): # read a specific booking
+    permission_classes = [IsCustomerOrReadOnly]
+    authentication_classes = [TokenAuthentication]
     def get(self, request, pk):
-        if request.user.role == 'customer':
-            b = get_object_or_404(Booking, id=pk)
-        else:
-            b = get_object_or_404(Booking, id=pk, organizer=request.user)
+
+        b= get_object_or_404(Booking, id=pk)
+        self.check_object_permissions(request, b)
 
         serializer_instance = BookingSerializer(b)
         return Response(serializer_instance.data, status=status.HTTP_201_CREATED)
 
-    def put(self, request, pk):
-        b = get_object_or_404(Booking, id=pk)
-        self.check_object_permissions(request, b)
-        serilaizer_instance = BookingSerializer(instance=b, data=request.data)
-        if serilaizer_instance.is_valid():
-            serilaizer_instance.save()
-            return Response(serilaizer_instance.data, status=status.HTTP_201_CREATED)
+    def put(self,request,pk): #update a specific booking
+        b= get_object_or_404(Booking, id=pk)
+        self.check_object_permissions(request,b)
+        serializer_instance=BookingSerializer(instance=b,data=request.data)
+        if serializer_instance.is_valid():
+            serializer_instance.save()
+            return Response(serializer_instance.data,status=status.HTTP_201_CREATED)
         else:
-            return Response(serilaizer_instance.errors, status=status.HTTP_400_BAD_REQUEST)
+            return Response(serializer_instance.errors,status=status.HTTP_400_BAD_REQUEST)
 
-    def delete(self, request, pk):
-        b = get_object_or_404(Booking, id=pk)
-        self.check_object_permissions(request, b)
+    def delete(self,request,pk): #delete a specific booking
+        b= get_object_or_404(Booking, id=pk)
+        self.check_object_permissions(request,b)
         b.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
-
