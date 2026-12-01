@@ -32,16 +32,16 @@ class BookingListCreate(APIView):
             status=status.HTTP_400_BAD_REQUEST
         )
 
-    def get(self,request):  # list of all bookings
-        if request.user.role=="customer":
-            #each customer can view their booking list
-            b=Booking.objects.filter(user=request.user)
-
-        else:#organizer of the event(event__organizer) can view their event booking
-            b=Booking.objects.filter(events_organizer=request.user)  #event_organizer means to check the event organizer if a booking is done to specific event their organizer can only view
-
-        serializer_instance=BookingSerializer(b,many=True)
-        return Response(serializer_instance.data,status=status.HTTP_200_OK)
+    # def get(self,request):  # list of all bookings
+    #     if request.user.role=="customer":
+    #         #each customer can view their booking list
+    #         b=Booking.objects.filter(user=request.user)
+    #
+    #     else:#organizer of the event(event__organizer) can view their event booking
+    #         b=Booking.objects.filter(events_organizer=request.user)  #event_organizer means to check the event organizer if a booking is done to specific event their organizer can only view
+    #
+    #     serializer_instance=BookingSerializer(b,many=True)
+    #     return Response(serializer_instance.data,status=status.HTTP_200_OK)
 
 
 
