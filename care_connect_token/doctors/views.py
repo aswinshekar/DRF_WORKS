@@ -31,15 +31,15 @@ class DoctorListCreateView(APIView):
             return Response(serializer_instance.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-
-class RetrieveUpdateDelete(APIView):
-    authentication_classes = [BasicAuthentication]  # username,password
-    permission_classes = [IsAuthenticated]
-
-    def get(self, request, pk):
-        d = get_object_or_404(Doctor, id=pk)
-        serializer_instance = DoctorSerializer(d)
-        return Response(serializer_instance.data, status=status.HTTP_200_OK)
+#
+# class RetrieveUpdateDelete(APIView):
+#     authentication_classes = [BasicAuthentication]  # username,password
+#     permission_classes = [IsAuthenticated]
+#
+#     def get(self, request, pk):
+#         d = get_object_or_404(Doctor, id=pk)
+#         serializer_instance = DoctorSerializer(d)
+#         return Response(serializer_instance.data, status=status.HTTP_200_OK)
 
     # def put(self, request, pk):
     #     d = get_object_or_404(Doctor, id=pk)
