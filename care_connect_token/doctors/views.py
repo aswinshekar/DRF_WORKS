@@ -22,13 +22,13 @@ class DoctorListCreateView(APIView):
         serializer_instance = DoctorSerializer(d, many=True)
         return Response(serializer_instance.data, status=status.HTTP_200_OK)
 
-    def post(self, request):
-        serializer_instance = DoctorSerializer(data=request.data)
-        if serializer_instance.is_valid():
-            serializer_instance.save()
-            return Response(serializer_instance.data, status=status.HTTP_201_CREATED)
-        else:
-            return Response(serializer_instance.errors, status=status.HTTP_400_BAD_REQUEST)
+    # def post(self, request):
+    #     serializer_instance = DoctorSerializer(data=request.data)
+    #     if serializer_instance.is_valid():
+    #         serializer_instance.save()
+    #         return Response(serializer_instance.data, status=status.HTTP_201_CREATED)
+    #     else:
+    #         return Response(serializer_instance.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 #
