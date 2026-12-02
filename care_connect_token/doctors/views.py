@@ -41,14 +41,14 @@ class RetrieveUpdateDelete(APIView):
         serializer_instance = DoctorSerializer(d)
         return Response(serializer_instance.data, status=status.HTTP_200_OK)
 
-    def put(self, request, pk):
-        d = get_object_or_404(Doctor, id=pk)
-        serializer_instance = DoctorSerializer(instance=d, data=request.data)
-        if serializer_instance.is_valid():
-            serializer_instance.save()
-            return Response(serializer_instance.data, status=status.HTTP_201_CREATED)
-        else:
-            return Response(serializer_instance.data, status=status.HTTP_400_BAD_REQUEST)
+    # def put(self, request, pk):
+    #     d = get_object_or_404(Doctor, id=pk)
+    #     serializer_instance = DoctorSerializer(instance=d, data=request.data)
+    #     if serializer_instance.is_valid():
+    #         serializer_instance.save()
+    #         return Response(serializer_instance.data, status=status.HTTP_201_CREATED)
+    #     else:
+    #         return Response(serializer_instance.data, status=status.HTTP_400_BAD_REQUEST)
 
     # def delete(self, request, pk):
     #     d = get_object_or_404(Doctor, id=pk)
