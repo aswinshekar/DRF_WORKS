@@ -13,14 +13,14 @@ from doctors.models import Doctor
 # Create your views here.
 #API VIEWS FOR CREATING DOCTOR
 #API VIEWS FOR READING ALL DOCTORS
-class DoctorListCreateView(APIView):
-    authentication_classes = [BasicAuthentication]  # username,password
-    permission_classes = [IsAdminUser]
-
-    def get(self, request):
-        d = Doctor.objects.all()
-        serializer_instance = DoctorSerializer(d, many=True)
-        return Response(serializer_instance.data, status=status.HTTP_200_OK)
+# class DoctorListCreateView(APIView):
+#     authentication_classes = [BasicAuthentication]  # username,password
+#     permission_classes = [IsAdminUser]
+#
+#     def get(self, request):
+#         d = Doctor.objects.all()
+#         serializer_instance = DoctorSerializer(d, many=True)
+#         return Response(serializer_instance.data, status=status.HTTP_200_OK)
 
     # def post(self, request):
     #     serializer_instance = DoctorSerializer(data=request.data)
