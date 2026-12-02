@@ -49,15 +49,15 @@ class AppointmentCreateView(APIView):
             return Response(serializer_instance.errors,status=status.HTTP_400_BAD_REQUEST)
 
 
-#APIVIEW FOR CREATING A USER
-class PatientRegister(APIView):
-    def post(self,request):
-        serializer_instance = UserSerializer(data=request.data)
-        if serializer_instance.is_valid():
-            serializer_instance.save()
-            return Response(serializer_instance.data)
-        else:
-            return Response(serializer_instance.errors)
+# #APIVIEW FOR CREATING A USER
+# class PatientRegister(APIView):
+#     def post(self,request):
+#         serializer_instance = UserSerializer(data=request.data)
+#         if serializer_instance.is_valid():
+#             serializer_instance.save()
+#             return Response(serializer_instance.data)
+#         else:
+#             return Response(serializer_instance.errors)
 
 #MODEL
 #SEIRALIZER
