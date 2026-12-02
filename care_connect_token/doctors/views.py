@@ -64,12 +64,12 @@ class RetrieveUpdateDelete(APIView):
 #API VIEWS FOR FILTERING DOCTORS BASED ON SPECIFICATIONS
 
 #FILTERING DOCTOR BASED ON SPECIALIZATION
-class DoctorFilter(APIView):
-    def get(self,request):
-        data=request.query_params.get('search')
-        d=Doctor.objects.filter(specialization=data)
-        serializer_instance=DoctorSerializer(d,many=True)
-        return Response(serializer_instance.data,status=status.HTTP_200_OK)
+# class DoctorFilter(APIView):
+#     def get(self,request):
+#         data=request.query_params.get('search')
+#         d=Doctor.objects.filter(specialization=data)
+#         serializer_instance=DoctorSerializer(d,many=True)
+#         return Response(serializer_instance.data,status=status.HTTP_200_OK)
 # from rest_framework import UserSerializer
 
 #APIVIEW FOR CREATING A ADMIN USER
