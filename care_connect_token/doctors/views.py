@@ -50,10 +50,10 @@ class RetrieveUpdateDelete(APIView):
         else:
             return Response(serializer_instance.data, status=status.HTTP_400_BAD_REQUEST)
 
-    def delete(self, request, pk):
-        d = get_object_or_404(Doctor, id=pk)
-        d.delete()
-        return Response({"message": "deleted"}, status=status.HTTP_204_NO_CONTENT)
+    # def delete(self, request, pk):
+    #     d = get_object_or_404(Doctor, id=pk)
+    #     d.delete()
+    #     return Response({"message": "deleted"}, status=status.HTTP_204_NO_CONTENT)
 
 
 
