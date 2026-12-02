@@ -73,13 +73,13 @@ class DoctorFilter(APIView):
 # from rest_framework import UserSerializer
 
 #APIVIEW FOR CREATING A ADMIN USER
-class AdminRegiser(APIView):
-    def post(self,request):
-        serializer_instance=UserSerializer(data=request.data)
-        if serializer_instance.is_valid():
-            serializer_instance.save()
-            return Response(serializer_instance.data)
-        else:
-            return Response(serializer_instance.errors)
+# class AdminRegiser(APIView):
+#     def post(self,request):
+#         serializer_instance=UserSerializer(data=request.data)
+#         if serializer_instance.is_valid():
+#             serializer_instance.save()
+#             return Response(serializer_instance.data)
+#         else:
+#             return Response(serializer_instance.errors)
 
 

@@ -6,7 +6,7 @@ from events.models import Event
 
 # Create your models here.
 class Booking(models.Model):
-    status_choices=(('pending','PENDING'),('expired','EXPIRED'),('confirmed','CONFIRMED'),('cancelled','CANCELLED'))
+    status_choices=(('pending','PENDING'),('expired','EXPIRED'),('confirmed','CONFIRMED'),('cancelled','CANCELLED'),('refund_initiated','REFUND_INITIATED'))
     user=models.ForeignKey(CustomUser,on_delete=models.CASCADE)
     events=models.ForeignKey(Event,on_delete=models.CASCADE)
     seats=models.IntegerField()

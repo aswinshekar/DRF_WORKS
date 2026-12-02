@@ -20,5 +20,6 @@ from booking import  views
 
 urlpatterns = [
     path('LC',views.BookingListCreate.as_view()),
-    path('RUD/<int:pk',views.BookingRetrieveUpdateDelete.as_view())
+    path('delete/<int:pk',views.BookingDelete.as_view()),
+path('cancel/<int:pk',views.BookingCancel.as_view())
 ]
