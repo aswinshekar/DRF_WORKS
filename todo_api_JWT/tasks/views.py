@@ -3,7 +3,7 @@ import selectors
 from MySQLdb.constants.ER import MIXING_NOT_ALLOWED
 from django.shortcuts import render, get_object_or_404
 from rest_framework import status
-from rest_framework.authentication import JWTAuthentication
+from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
