@@ -1,3 +1,4 @@
+from datetime import timedelta
 from urllib import request
 
 from django.db.migrations import serializer
@@ -94,5 +95,21 @@ class BookingCancel(APIView):
             return Response({"message":"CONFIRMED BOOKING CANCELLED"},status=status.HTTP_200_OK)
         else:
             return Response({"message":"CANNOT CANCEL BOOKING"})
+from datetime import datetime
+class Payment(APIView):
+    permission_classes = [IsCustomerOrReadOnly]
+    authentication_classes = [TokenAuthentication]
+    def put(self,request,pk):
+        booking=get_object_or_404(Booking,id=pk)
+        if (booking.status=="pending"):
+            #check whether booking expired or not
+            expiry_time=booking.created_at+timedelta(minutes=15)
+            if datetime.now()>expiry_time:
+                booking.status=="expired"
+                booking.save()
+                return Response({"message":"Your Booking expired.please book again"},status=status.HTTP_400_BAD_REQUEST)            # if expired check status to expired and return respons
+
+            # else continue to payment through razorpay
+
 
 
