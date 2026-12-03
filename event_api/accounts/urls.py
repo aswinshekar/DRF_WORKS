@@ -16,10 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from rest_framework.views import APIView
+
 from accounts import views
 from rest_framework.authtoken.views import obtain_auth_token
 urlpatterns = [
     path('register/',views.RegisterAPI.as_view()),
     path('login/',obtain_auth_token),
-    path('logout/',views.LogoutAPI.as_view())
+    path('logout/',views.LogoutAPI.as_view()),
+    path('getuser/',views.GetUser.as_view())
 ]

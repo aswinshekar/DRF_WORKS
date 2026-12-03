@@ -29,7 +29,7 @@ class GetUser(APIView):
     authentication_classes = [TokenAuthentication]
     permission_classes = [IsAuthenticated]
     def get(self,request):
-        u=request.user
+        u=request.user #CURRENT LOGGED IN USER 
         serializer_instance=CustomUserSerializer(u)
         return Response(serializer_instance.data,status=status.HTTP_200_OK)
 
