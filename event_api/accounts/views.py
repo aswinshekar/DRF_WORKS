@@ -23,3 +23,13 @@ class LogoutAPI(APIView):
     def get(self,request):
         request.user.auth_token.delete()
         return Response({'message':"Logout Succefull"},status=status.HTTP_200_OK)
+
+#API VIEW FOR GETTING DETAILS CURRENT LOGGED IN USER
+class GetUser(APIView):
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [IsAuthenticated]
+    def get(self,request):
+        u=request.user
+        serializer_instance=CustomUserSerializer(u)
+        return Response(serializer_instance.data,status=status.HTTP_200_OK)
+
