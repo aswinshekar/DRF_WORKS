@@ -3,7 +3,7 @@ import selectors
 from MySQLdb.constants.ER import MIXING_NOT_ALLOWED
 from django.shortcuts import render, get_object_or_404
 from rest_framework import status
-from rest_framework.authentication import TokenAuthentication
+from rest_framework.authentication import JWTAuthentication
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -32,7 +32,7 @@ from tasks.serializers import TaskSerializers
 # USING MIXING
 from rest_framework import generics
 class TaskListCreate(generics.ListCreateAPIView):
-    authentication_classes = [TokenAuthentication]
+    authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated, IsOwner]
     serializer_class=TaskSerializers
     queryset=Task.objects.all()
@@ -48,7 +48,7 @@ class TaskListCreate(generics.ListCreateAPIView):
         serializer.save(user=self.request.user)
 
 class TaskRetriveUpdateDelete(APIView):
-    authentication_classes = [TokenAuthentication]
+    authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated,IsOwner]
     def get(self,request,pk):
         t=get_object_or_404(Task,id=pk)
