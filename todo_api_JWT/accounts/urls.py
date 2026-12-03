@@ -25,10 +25,9 @@ from accounts import views
 urlpatterns = [
     path('register/',views.RegisterAPI.as_view()),
     # path('login',obtain_auth_token),
-    path('api/token/',TokenObtainPairView.as_view(),
+    path('api/jwtlogin/',TokenObtainPairView.as_view(),
          name='token_obtain_pair'),
     path('api/token/refresh/',TokenRefreshView.as_view(),
          name='token_refresh'),
-
     path('logout',views.LogoutAPIView.as_view())
 ]
