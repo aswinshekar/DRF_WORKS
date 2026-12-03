@@ -73,7 +73,7 @@ class BookingDelete(APIView): # read a specific booking
     def delete(self,request,pk): #delete a specific booking
         booking= get_object_or_404(Booking, id=pk)
         self.check_object_permissions(request, booking)
-        if(booking.status in ['pending','cancelled','expired'])
+        if booking.status in ['pending','cancelled','expired']:
             booking.delete()
             return Response(status=status.HTTP_204_NO_CONTENT)
         else:
