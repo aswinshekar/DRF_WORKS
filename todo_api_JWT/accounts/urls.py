@@ -22,12 +22,12 @@ from accounts import views
 from rest_framework_simplejwt.views import TokenObtainPairView,TokenRefreshView
 
 from accounts import views
-urlpatterns = [
-    path('register/',views.RegisterAPI.as_view()),
-    # path('login',obtain_auth_token),
-    path('api/jwtlogin/',TokenObtainPairView.as_view(),
-         name='token_obtain_pair'),#for login
-    path('api/token/refresh/',TokenRefreshView.as_view(),
-         name='token_refresh'),#for getting new access token
-    path('logout',views.LogoutAPIView.as_view())
-]
+# urlpatterns = [
+#     path('register/',views.RegisterAPI.as_view()),
+#     # path('login',obtain_auth_token),
+#     path('api/jwtlogin/',TokenObtainPairView.as_view(),
+#          name='token_obtain_pair'),#for login
+#     path('api/token/refresh/',TokenRefreshView.as_view(),
+#          name='token_refresh'),#for getting new access token
+#     path('logout',views.LogoutAPIView.as_view())
+# ]
